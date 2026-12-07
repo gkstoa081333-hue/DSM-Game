@@ -22,50 +22,60 @@ const CORE=[D2,D3,D4,D6,D7,D11];
 
 // ===================== 문제 목록(QB): 고정 문항 + 사실표 자동 문항 =====================
 const OX_P=0.2;   // 고정·자동 문항 일부를 O/X로 바꿔 내는 비율(레벨테스트·최종 보스 제외)
-const QB=BANK.map((b,i)=>({d:b[0],q:b[1],a:b[2][0],w:b[2].slice(1),e:b[3],key:META[i].key,lv:META[i].lv,st:META[i].st,src:META[i].src}));
+const QB=BANK.map((b,i)=>({d:b[0],q:b[1],a:b[2][0],w:b[2].slice(1),e:b[3],we:b[4]||null,key:META[i].key,lv:META[i].lv,st:META[i].st,src:META[i].src}));
 // 받침에 따라 조사 고르기 (한글이 아니면 "은(는)"처럼 둘 다 표시)
 function J(w,a,b){const c=String(w).replace(/[)\]'"’”\s]+$/,"").slice(-1),k=c.charCodeAt(0)-0xAC00;if(k<0||k>11171)return w+a+"("+b+")";return w+((k%28)?a:b)}
 (function genFacts(){
   const F=FACTS,DN=F.domains,uniq=a=>[...new Set(a)];
   const add=o=>QB.push(Object.assign({st:"auto",src:F.src},o));
+  // 보기별 해설용 찾아보기 표
+  const grp=(rows,k,v)=>{const m={};rows.forEach(r=>{(m[r[k]]=m[r[k]]||[]).push(r[v])});return m};
+  const few=a=>a.slice(0,3).join(", ")+(a.length>3?" 등":"");
+  const catM=grp(F.cat,1,0),catOf=Object.fromEntries(F.cat.map(r=>[r[0],r[1]]));
+  const durN=grp(F.dur,2,1),durOf=Object.fromEntries(F.dur.map(r=>[r[1],r[2]]));
+  const abM=grp(F.abbr,1,0),abOf=grp(F.abbr,0,1);
+  const dgM=grp(F.drug,1,0),dgOf=Object.fromEntries(F.drug.map(r=>[r[0],r[1]]));
+  const advD=grp(F.adv,1,0),advOf=grp(F.adv,0,1);
+  const ppP=grp(F.people,1,0),ppOf=grp(F.people,0,1);
+  const dfE=grp(F.def,0,1),dfOf=grp(F.def,1,0);
   // 진단 → 범주 (정방향) / 범주에 속하지 않는 것 (헷갈리는 함정 정답)
   const cats=uniq(F.cat.map(r=>r[1]));
-  F.cat.forEach((r,i)=>add({key:`f:cat:${i}`,d:DN.DSM,lv:1,q:`${J("'"+r[0]+"'",'은','는')} DSM-5의 어느 범주에 속하나?`,a:r[1],pool:cats.filter(c=>c!==r[1]),e:`${J(r[0],'은','는')} DSM-5에서 '${r[1]}' 범주예요.`}));
+  F.cat.forEach((r,i)=>add({key:`f:cat:${i}`,d:DN.DSM,lv:1,q:`${J("'"+r[0]+"'",'은','는')} DSM-5의 어느 범주에 속하나?`,a:r[1],pool:cats.filter(c=>c!==r[1]),e:`${J(r[0],'은','는')} DSM-5에서 '${r[1]}' 범주예요.`,xm:t=>`'${t}'에는 ${J(few(catM[t]||[]),'이','가')} 속해요.`}));
   cats.forEach((c,i)=>{const mem=F.cat.filter(r=>r[1]===c).map(r=>r[0]);if(mem.length<3)return;
     const trap=F.cat_trap[c]||F.cat.find(r=>r[1]!==c)[0],tc=(F.cat.find(r=>r[0]===trap)||[])[1];
-    add({key:`f:catneg:${i}`,d:DN.DSM,lv:2,neg:true,q:`다음 중 DSM-5 '${c}'에 속하지 않는 것은?`,a:trap,pool:mem,e:`${J(trap,'은','는')} '${tc}' 범주예요. '${c}'에는 ${J(mem.join(", "),'이','가')} 속해요.`})});
+    add({key:`f:catneg:${i}`,d:DN.DSM,lv:2,neg:true,q:`다음 중 DSM-5 '${c}'에 속하지 않는 것은?`,a:trap,pool:mem,e:`${J(trap,'은','는')} '${tc}' 범주예요. '${c}'에는 ${J(mem.join(", "),'이','가')} 속해요.`,xm:t=>`${J(t,'은','는')} '${c}'에 속하는 게 맞아요.`})});
   // 진단 기준 기간·나이 (양방향, 같은 종류끼리만 오답)
   const kind=s=>/세 (이전|이상)$/.test(s)?"age":"dur",durs=uniq(F.dur.map(r=>r[2]));
   F.dur.forEach((r,i)=>{
-    add({key:`f:dur:${i}`,d:r[0],lv:2,q:`'${r[1]}'의 DSM-5 기준은?`,a:r[2],pool:durs.filter(x=>x!==r[2]&&kind(x)===kind(r[2])),e:`${r[1]}: ${r[2]}.`});
+    add({key:`f:dur:${i}`,d:r[0],lv:2,q:`'${r[1]}'의 DSM-5 기준은?`,a:r[2],pool:durs.filter(x=>x!==r[2]&&kind(x)===kind(r[2])),e:`${r[1]}: ${r[2]}.`,xm:t=>durN[t]?`'${t}' → ${durN[t].join(", ")} 기준이에요.`:""});
     if(F.dur.filter(x=>x[2]===r[2]).length===1&&kind(r[2])==="dur")
-      add({key:`f:durr:${i}`,d:r[0],lv:3,q:`DSM-5 기준이 '${r[2]}'인 것은?`,a:r[1],pool:F.dur.filter(x=>x[2]!==r[2]&&kind(x[2])==="dur").map(x=>x[1]),e:`${r[1]}의 기준이 ${r[2]}예요.`});
+      add({key:`f:durr:${i}`,d:r[0],lv:3,q:`DSM-5 기준이 '${r[2]}'인 것은?`,a:r[1],pool:F.dur.filter(x=>x[2]!==r[2]&&kind(x[2])==="dur").map(x=>x[1]),e:`${r[1]}의 기준이 ${r[2]}예요.`,xm:t=>`${t}의 기준은 '${durOf[t]}'예요.`});
   });
   // 영어 약어 ↔ 뜻
   F.abbr.forEach((r,i)=>{
-    add({key:`f:ab:${i}`,d:DN.ABBR,lv:1,q:`'${r[0]}'의 뜻은?`,a:r[1],pool:F.abbr.map(x=>x[1]).filter(x=>x!==r[1]),e:`${r[0]} = ${r[1]}.`});
-    add({key:`f:abr:${i}`,d:DN.ABBR,lv:2,q:`${J("'"+r[1]+"'",'을','를')} 뜻하는 약어는?`,a:r[0],pool:F.abbr.map(x=>x[0]).filter(x=>x!==r[0]),e:`${r[1]} = ${r[0]}.`});
+    add({key:`f:ab:${i}`,d:DN.ABBR,lv:1,q:`'${r[0]}'의 뜻은?`,a:r[1],pool:F.abbr.map(x=>x[1]).filter(x=>x!==r[1]),e:`${r[0]} = ${r[1]}.`,xm:t=>`'${t}'의 약어: ${(abM[t]||[]).join(", ")}`});
+    add({key:`f:abr:${i}`,d:DN.ABBR,lv:2,q:`${J("'"+r[1]+"'",'을','를')} 뜻하는 약어는?`,a:r[0],pool:F.abbr.map(x=>x[0]).filter(x=>x!==r[0]),e:`${r[1]} = ${r[0]}.`,xm:t=>`${t} = ${(abOf[t]||[]).join(", ")}.`});
   });
   // 약물 → 계열 / 계열에 속하지 않는 약
   const classes=uniq(F.drug.map(r=>r[1]));
-  F.drug.forEach((r,i)=>add({key:`f:dg:${i}`,d:DN.TX,lv:2,q:`'${r[0]}'의 약물 계열은?`,a:r[1],pool:classes.filter(c=>c!==r[1]),e:`${J(r[0],'은','는')} ${r[1]}이에요.`}));
+  F.drug.forEach((r,i)=>add({key:`f:dg:${i}`,d:DN.TX,lv:2,q:`'${r[0]}'의 약물 계열은?`,a:r[1],pool:classes.filter(c=>c!==r[1]),e:`${J(r[0],'은','는')} ${r[1]}이에요.`,xm:t=>`${t}: ${few(dgM[t]||[])}.`}));
   classes.forEach((c,i)=>{const mem=F.drug.filter(r=>r[1]===c).map(r=>r[0]),trap=F.drug_trap[c];if(mem.length<3||!trap)return;
     const tc=F.drug.find(r=>r[0]===trap)[1];
-    add({key:`f:dgneg:${i}`,d:DN.TX,lv:3,neg:true,q:`다음 중 ${J(c,'이','가')} 아닌 약은?`,a:trap,pool:mem,e:`${J(trap,'은','는')} ${tc}이에요. ${c}: ${mem.join(", ")}.`})});
+    add({key:`f:dgneg:${i}`,d:DN.TX,lv:3,neg:true,q:`다음 중 ${J(c,'이','가')} 아닌 약은?`,a:trap,pool:mem,e:`${J(trap,'은','는')} ${tc}이에요. ${c}: ${mem.join(", ")}.`,xm:t=>`${J(t,'은','는')} ${c} 계열이 맞아요.`})});
   // 약물 ↔ 특히 주의할 부작용
   F.adv.forEach((r,i)=>{
-    add({key:`f:adv:${i}`,d:DN.TX,lv:2,q:`'${r[0]}'에서 특히 주의해야 할 부작용은?`,a:r[1],pool:F.adv.map(x=>x[1]).filter(x=>x!==r[1]),e:`${r[0]}: ${r[1]}.`});
-    add({key:`f:advr:${i}`,d:DN.TX,lv:3,q:`${J("'"+r[1]+"'",'을','를')} 특히 주의해야 하는 약은?`,a:r[0],pool:F.adv.map(x=>x[0]).filter(x=>x!==r[0]),e:`${r[0]}: ${r[1]}.`});
+    add({key:`f:adv:${i}`,d:DN.TX,lv:2,q:`'${r[0]}'에서 특히 주의해야 할 부작용은?`,a:r[1],pool:F.adv.map(x=>x[1]).filter(x=>x!==r[1]),e:`${r[0]}: ${r[1]}.`,xm:t=>`'${t}' → ${(advD[t]||[]).join(", ")}에서 주의할 부작용이에요.`});
+    add({key:`f:advr:${i}`,d:DN.TX,lv:3,q:`${J("'"+r[1]+"'",'을','를')} 특히 주의해야 하는 약은?`,a:r[0],pool:F.adv.map(x=>x[0]).filter(x=>x!==r[0]),e:`${r[0]}: ${r[1]}.`,xm:t=>`${t}: ${(advOf[t]||[]).join(", ")}.`});
   });
   // 학자 ↔ 개념
   F.people.forEach((r,i)=>{
-    add({key:`f:pp:${i}`,d:DN.THY,lv:1,q:`${J(r[0],'과','와')} 관련 깊은 것은?`,a:r[1],pool:F.people.map(x=>x[1]).filter(x=>x!==r[1]),e:`${r[0]}: ${r[1]}.`});
-    add({key:`f:ppr:${i}`,d:DN.THY,lv:2,q:`${J("'"+r[1]+"'",'과','와')} 관련 깊은 학자는?`,a:r[0],pool:F.people.map(x=>x[0]).filter(x=>x!==r[0]),e:`${r[1]}: ${r[0]}.`});
+    add({key:`f:pp:${i}`,d:DN.THY,lv:1,q:`${J(r[0],'과','와')} 관련 깊은 것은?`,a:r[1],pool:F.people.map(x=>x[1]).filter(x=>x!==r[1]),e:`${r[0]}: ${r[1]}.`,xm:t=>`'${t}' → ${(ppP[t]||[]).join(", ")}.`});
+    add({key:`f:ppr:${i}`,d:DN.THY,lv:2,q:`${J("'"+r[1]+"'",'과','와')} 관련 깊은 학자는?`,a:r[0],pool:F.people.map(x=>x[0]).filter(x=>x!==r[0]),e:`${r[1]}: ${r[0]}.`,xm:t=>`${t}: ${(ppOf[t]||[]).join(", ")}.`});
   });
   // 방어기제 ↔ 예시
   F.def.forEach((r,i)=>{
-    add({key:`f:df:${i}`,d:DN.THY,lv:2,q:`다음 예에 해당하는 방어기제는? "${r[1]}"`,a:r[0],pool:F.def.map(x=>x[0]).filter(x=>x!==r[0]),e:`'${r[0]}'의 예예요.`});
-    add({key:`f:dfr:${i}`,d:DN.THY,lv:3,q:`'${r[0]}'의 예로 가장 알맞은 것은?`,a:r[1],pool:F.def.map(x=>x[1]).filter(x=>x!==r[1]),e:`'${r[0]}'의 예예요.`});
+    add({key:`f:df:${i}`,d:DN.THY,lv:2,q:`다음 예에 해당하는 방어기제는? "${r[1]}"`,a:r[0],pool:F.def.map(x=>x[0]).filter(x=>x!==r[0]),e:`'${r[0]}'의 예예요.`,xm:t=>`'${t}'의 예: ${(dfE[t]||[])[0]||""}`});
+    add({key:`f:dfr:${i}`,d:DN.THY,lv:3,q:`'${r[0]}'의 예로 가장 알맞은 것은?`,a:r[1],pool:F.def.map(x=>x[1]).filter(x=>x!==r[1]),e:`'${r[0]}'의 예예요.`,xm:t=>`이건 '${(dfOf[t]||[]).join(", ")}'의 예예요.`});
   });
 })();
 const KEY2ID={};QB.forEach((x,i)=>KEY2ID[x.key]=i);
@@ -95,13 +105,15 @@ const goTop=()=>{try{window.scrollTo({top:0,behavior:"smooth"})}catch(_){}};
 const ALL=QB.map((_,i)=>i);
 const idsOf=d=>ALL.filter(i=>QB[i].d===d);
 // 출제: 오답은 고정 문항이면 그대로, 자동 문항이면 같은 표에서 매번 새로 뽑음. 일부는 O/X로 변형
+// 보기 하나의 해설: 고정 문항은 we(오답 순서대로), 자동 문항은 사실표(xm)에서
+function optEx(x,t){if(t===x.a)return "";if(x.xm)return x.xm(t)||"";if(x.we){const k=x.w.indexOf(t);return k>=0?(x.we[k]||""):""}return ""}
 function toQ(id,opt){
   const x=QB[id],w=x.w?shuf(x.w.slice()):shuf(x.pool.filter(p=>p!==x.a)).slice(0,3);
   if(!(opt&&opt.noOX)&&!x.neg&&!/않은|아닌|없는|않는|옳지/.test(x.q)&&Math.random()<OX_P){
     const truth=Math.random()<0.5,shown=truth?x.a:w[0];
-    return {id,d:x.d,q:x.q,ox:shown,o:["⭕ 맞다","❌ 틀리다"],a:truth?0:1,e:(truth?"":`정답은 '${x.a}'예요. `)+x.e,lv:x.lv};
+    return {id,d:x.d,q:x.q,ox:shown,o:["⭕ 맞다","❌ 틀리다"],a:truth?0:1,e:(truth?"":`정답은 '${x.a}'예요. `)+x.e,lv:x.lv,ex:truth?[]:[[shown,optEx(x,shown),false]]};
   }
-  const o=shuf([x.a].concat(w));return {id,d:x.d,q:x.q,o,a:o.indexOf(x.a),e:x.e,lv:x.lv};
+  const o=shuf([x.a].concat(w));return {id,d:x.d,q:x.q,o,a:o.indexOf(x.a),e:x.e,lv:x.lv,ex:o.map(t=>[t,optEx(x,t),t===x.a])};
 }
 function pickIds(pool,n,ex){ex=ex||new Set();const f=shuf(pool.filter(i=>!seen.has(i)&&!ex.has(i))),o=shuf(pool.filter(i=>seen.has(i)&&!ex.has(i)));return f.concat(o).slice(0,n)}
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}}
@@ -141,9 +153,15 @@ function qCard(q,r,opt){
    <div class="meta"><span class="tag">${q.d}</span><span>${opt.showLv?`<span class="lv">${stars(q.lv)}</span> `:""}${opt.counter||""}</span></div>
    <p class="q">${q.ox!=null?`<span class="oxtag">O/X</span> `:""}${esc(q.q)}</p>${q.ox!=null?`<div class="oxbox">👉 ${esc(q.ox)}</div>`:""}${btns}
    ${opt.noIdk?"":`<button class="idkbtn" id="idk" ${r?"disabled":""}>🤔 모름 (정답 보기)</button>`}
-   ${r&&!opt.hideFb?`<div class="fb ${r}"><div class="h">${head}${opt.gain?`<span class="gain">${opt.gain}</span>`:""}</div>${esc(q.e)}${srcLine(q.id)}</div>`:""}
+   ${r&&!opt.hideFb?`<div class="fb ${r}"><div class="h">${head}${opt.gain?`<span class="gain">${opt.gain}</span>`:""}</div>${esc(q.e)}${exList(q)}${srcLine(q.id)}</div>`:""}
    ${r?`<div class="nav"><button class="btn" id="next">${opt.nextLabel||"다음 →"}</button></div>`:""}
   </div>`;
+}
+// 보기별 해설 목록 (해설이 하나도 없으면 표시 안 함)
+function exList(q){
+  const L=(q.ex||[]).filter(r=>r[2]||r[1]);if(!L.some(r=>!r[2]&&r[1]))return "";
+  const n=t=>{const k=q.o.indexOf(t);return k>=0?(k+1)+". ":"👉 "};
+  return `<div class="optex"><div class="oxh">📖 보기별 해설</div>${L.map(r=>`<div class="oxr ${r[2]?"ok":"ng"}"><b>${r[2]?"✔":"✖"} ${esc(n(r[0])+r[0])}</b>${r[2]?`<span>정답</span>`:`<span>${esc(r[1]||"")}</span>`}</div>`).join("")}</div>`;
 }
 function bindQ(onPick,onNext){
   app.querySelectorAll(".opt[data-k]").forEach(b=>b.onclick=()=>onPick(+b.dataset.k));
@@ -499,7 +517,7 @@ function showCodex(){
      <div class="cards">${ids.map(i=>codex.has(i)?`<button class="cx on" data-i="${i}">${esc(QB[i].a.length>26?QB[i].a.slice(0,25)+"…":QB[i].a)}</button>`:`<span class="cx">?</span>`).join("")}</div></div>`}).join("")}
    <div id="modal"></div><div class="nav" style="justify-content:center"><button class="btn ghost" id="lb">로비로</button></div>`;
   on("lb",lobby);
-  app.querySelectorAll(".cx.on").forEach(b=>b.onclick=()=>{const x=QB[+b.dataset.i];document.getElementById("modal").innerHTML=`<div class="modal" id="mbg"><div class="card mcard"><div class="meta"><span class="tag">${x.d}</span></div><p class="q">${esc(x.q)}</p><p class="a" style="color:var(--ok);font-weight:700">✔ ${esc(x.a)}</p><p class="muted" style="font-size:.92rem">${esc(x.e)}</p><div class="nav"><button class="btn" id="mx">닫기</button></div></div></div>`;
+  app.querySelectorAll(".cx.on").forEach(b=>b.onclick=()=>{const x=QB[+b.dataset.i];document.getElementById("modal").innerHTML=`<div class="modal" id="mbg"><div class="card mcard"><div class="meta"><span class="tag">${x.d}</span></div><p class="q">${esc(x.q)}</p><p class="a" style="color:var(--ok);font-weight:700">✔ ${esc(x.a)}</p><p class="muted" style="font-size:.92rem">${esc(x.e)}</p>${x.w&&x.we?`<div class="optex">${x.w.map((t,k)=>`<div class="oxr ng"><b>✖ ${esc(t)}</b><span>${esc(x.we[k]||"")}</span></div>`).join("")}</div>`:""}<div class="nav"><button class="btn" id="mx">닫기</button></div></div></div>`;
     on("mx",()=>document.getElementById("modal").innerHTML="");document.getElementById("mbg").onclick=e=>{if(e.target.id==="mbg")document.getElementById("modal").innerHTML=""}});
   goTop();
 }

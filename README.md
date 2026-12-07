@@ -14,6 +14,10 @@
 - 표에 행을 추가할 때는 **맨 뒤에만** 추가하세요(기록이 행 번호 키로 저장돼요). 수정 후 `python3 tools/make_facts.py && python3 build.py`.
 - 게임은 문항의 약 20%를 O/X로 바꿔 내요(레벨테스트·최종 보스 제외).
 
+## 보기별 해설
+- 고정 문항은 `we`(오답 보기 순서대로 해설 3개). 해설 원본은 `tools/we_*.py`, `python3 tools/merge_we.py`로 반영
+- 사실표 자동 문항은 표에서 보기별 해설을 자동으로 만들어요
+
 ## 문제 추가·수정
 1. `data/questions.json`에 문항 추가 (`st`: 검수 전 `draft`, 검수 완료 `reviewed`)
 2. `python3 build.py` (형식 오류, 중복, 정답·오답 겹침을 검사)
