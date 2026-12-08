@@ -1,5 +1,5 @@
 {
- "version": "2026-11-15",
+ "version": "2026-12-08",
  "src": {
   "t": "첨부 교재(정신의학 요약) · DSM-5 요약 자료",
   "u": ""
@@ -970,6 +970,603 @@
   [
    "해리",
    "외상 순간의 기억이 끊기고 몸 밖에서 자신을 보는 듯했다"
+  ]
+ ],
+ "eng": [
+  [
+   "진단명",
+   "Schizophrenia",
+   "조현병"
+  ],
+  [
+   "진단명",
+   "Schizophreniform Disorder",
+   "조현양상장애"
+  ],
+  [
+   "진단명",
+   "Brief Psychotic Disorder",
+   "단기 정신병적 장애"
+  ],
+  [
+   "진단명",
+   "Schizoaffective Disorder",
+   "조현정동장애"
+  ],
+  [
+   "진단명",
+   "Delusional Disorder",
+   "망상장애"
+  ],
+  [
+   "진단명",
+   "Bipolar I Disorder",
+   "제I형 양극성장애"
+  ],
+  [
+   "진단명",
+   "Bipolar II Disorder",
+   "제II형 양극성장애"
+  ],
+  [
+   "진단명",
+   "Cyclothymic Disorder",
+   "순환성장애"
+  ],
+  [
+   "진단명",
+   "Major Depressive Disorder",
+   "주요우울장애"
+  ],
+  [
+   "진단명",
+   "Persistent Depressive Disorder (Dysthymia)",
+   "지속성 우울장애(기분부전증)"
+  ],
+  [
+   "진단명",
+   "Generalized Anxiety Disorder",
+   "범불안장애"
+  ],
+  [
+   "진단명",
+   "Panic Disorder",
+   "공황장애"
+  ],
+  [
+   "진단명",
+   "Agoraphobia",
+   "광장공포증"
+  ],
+  [
+   "진단명",
+   "Social Anxiety Disorder",
+   "사회불안장애"
+  ],
+  [
+   "진단명",
+   "Specific Phobia",
+   "특정공포증"
+  ],
+  [
+   "진단명",
+   "Separation Anxiety Disorder",
+   "분리불안장애"
+  ],
+  [
+   "진단명",
+   "Selective Mutism",
+   "선택적 함구증"
+  ],
+  [
+   "진단명",
+   "Obsessive-Compulsive Disorder",
+   "강박장애"
+  ],
+  [
+   "진단명",
+   "Hoarding Disorder",
+   "저장장애"
+  ],
+  [
+   "진단명",
+   "Body Dysmorphic Disorder",
+   "신체이형장애"
+  ],
+  [
+   "진단명",
+   "Trichotillomania",
+   "발모광(모발뽑기장애)"
+  ],
+  [
+   "진단명",
+   "Posttraumatic Stress Disorder",
+   "외상후 스트레스장애"
+  ],
+  [
+   "진단명",
+   "Acute Stress Disorder",
+   "급성 스트레스장애"
+  ],
+  [
+   "진단명",
+   "Adjustment Disorder",
+   "적응장애"
+  ],
+  [
+   "진단명",
+   "Reactive Attachment Disorder",
+   "반응성 애착장애"
+  ],
+  [
+   "진단명",
+   "Dissociative Identity Disorder",
+   "해리성 정체감장애"
+  ],
+  [
+   "진단명",
+   "Depersonalization/Derealization Disorder",
+   "이인증/비현실감 장애"
+  ],
+  [
+   "진단명",
+   "Somatic Symptom Disorder",
+   "신체증상장애"
+  ],
+  [
+   "진단명",
+   "Illness Anxiety Disorder",
+   "질병불안장애"
+  ],
+  [
+   "진단명",
+   "Conversion Disorder",
+   "전환장애"
+  ],
+  [
+   "진단명",
+   "Factitious Disorder",
+   "허위성장애"
+  ],
+  [
+   "진단명",
+   "Anorexia Nervosa",
+   "신경성 식욕부진증"
+  ],
+  [
+   "진단명",
+   "Bulimia Nervosa",
+   "신경성 폭식증"
+  ],
+  [
+   "진단명",
+   "Binge-Eating Disorder",
+   "폭식장애"
+  ],
+  [
+   "진단명",
+   "Insomnia Disorder",
+   "불면장애"
+  ],
+  [
+   "진단명",
+   "Delirium",
+   "섬망"
+  ],
+  [
+   "진단명",
+   "Major Neurocognitive Disorder",
+   "주요 신경인지장애"
+  ],
+  [
+   "진단명",
+   "Autism Spectrum Disorder",
+   "자폐스펙트럼장애"
+  ],
+  [
+   "진단명",
+   "Intellectual Disability",
+   "지적장애"
+  ],
+  [
+   "진단명",
+   "Conduct Disorder",
+   "품행장애"
+  ],
+  [
+   "진단명",
+   "Oppositional Defiant Disorder",
+   "적대적 반항장애"
+  ],
+  [
+   "진단명",
+   "Gambling Disorder",
+   "도박장애"
+  ],
+  [
+   "진단명",
+   "Alcohol Use Disorder",
+   "알코올사용장애"
+  ],
+  [
+   "진단명",
+   "Substance Use Disorder",
+   "물질사용장애"
+  ],
+  [
+   "성격장애",
+   "Paranoid Personality Disorder",
+   "편집성 성격장애"
+  ],
+  [
+   "성격장애",
+   "Schizoid Personality Disorder",
+   "조현성 성격장애"
+  ],
+  [
+   "성격장애",
+   "Schizotypal Personality Disorder",
+   "조현형 성격장애"
+  ],
+  [
+   "성격장애",
+   "Antisocial Personality Disorder",
+   "반사회성 성격장애"
+  ],
+  [
+   "성격장애",
+   "Borderline Personality Disorder",
+   "경계성 성격장애"
+  ],
+  [
+   "성격장애",
+   "Histrionic Personality Disorder",
+   "연극성 성격장애"
+  ],
+  [
+   "성격장애",
+   "Narcissistic Personality Disorder",
+   "자기애성 성격장애"
+  ],
+  [
+   "성격장애",
+   "Avoidant Personality Disorder",
+   "회피성 성격장애"
+  ],
+  [
+   "성격장애",
+   "Dependent Personality Disorder",
+   "의존성 성격장애"
+  ],
+  [
+   "성격장애",
+   "Obsessive-Compulsive Personality Disorder",
+   "강박성 성격장애"
+  ],
+  [
+   "중독",
+   "Intoxication",
+   "중독(급성 중독)"
+  ],
+  [
+   "중독",
+   "Withdrawal",
+   "금단"
+  ],
+  [
+   "중독",
+   "Tolerance",
+   "내성"
+  ],
+  [
+   "중독",
+   "Craving",
+   "갈망"
+  ],
+  [
+   "중독",
+   "Relapse",
+   "재발"
+  ],
+  [
+   "중독",
+   "Abstinence",
+   "단주·단약(절제)"
+  ],
+  [
+   "중독",
+   "Delirium Tremens",
+   "진전섬망"
+  ],
+  [
+   "중독",
+   "Blackout",
+   "블랙아웃(일시적 기억상실)"
+  ],
+  [
+   "중독",
+   "Dual Diagnosis",
+   "이중진단"
+  ],
+  [
+   "중독",
+   "Harm Reduction",
+   "위해감소"
+  ],
+  [
+   "중독",
+   "Binge Drinking",
+   "폭음"
+  ],
+  [
+   "중독",
+   "Detoxification",
+   "해독"
+  ],
+  [
+   "증상",
+   "Hallucination",
+   "환각"
+  ],
+  [
+   "증상",
+   "Auditory Hallucination",
+   "환청"
+  ],
+  [
+   "증상",
+   "Visual Hallucination",
+   "환시"
+  ],
+  [
+   "증상",
+   "Delusion",
+   "망상"
+  ],
+  [
+   "증상",
+   "Persecutory Delusion",
+   "피해망상"
+  ],
+  [
+   "증상",
+   "Grandiose Delusion",
+   "과대망상"
+  ],
+  [
+   "증상",
+   "Ideas of Reference",
+   "관계사고"
+  ],
+  [
+   "증상",
+   "Flat Affect",
+   "둔마된 정동"
+  ],
+  [
+   "증상",
+   "Inappropriate Affect",
+   "부적절한 정동"
+  ],
+  [
+   "증상",
+   "Labile Affect",
+   "불안정한 정동"
+  ],
+  [
+   "증상",
+   "Anhedonia",
+   "무쾌감증"
+  ],
+  [
+   "증상",
+   "Avolition",
+   "무의욕증"
+  ],
+  [
+   "증상",
+   "Alogia",
+   "무언증(언어 빈곤)"
+  ],
+  [
+   "증상",
+   "Loosening of Associations",
+   "연상의 이완"
+  ],
+  [
+   "증상",
+   "Flight of Ideas",
+   "사고의 비약"
+  ],
+  [
+   "증상",
+   "Pressured Speech",
+   "언어 압박"
+  ],
+  [
+   "증상",
+   "Tangentiality",
+   "사고의 이탈"
+  ],
+  [
+   "증상",
+   "Circumstantiality",
+   "우원증"
+  ],
+  [
+   "증상",
+   "Thought Blocking",
+   "사고 차단"
+  ],
+  [
+   "증상",
+   "Neologism",
+   "신조어"
+  ],
+  [
+   "증상",
+   "Word Salad",
+   "말비빔"
+  ],
+  [
+   "증상",
+   "Catatonia",
+   "긴장증"
+  ],
+  [
+   "증상",
+   "Echolalia",
+   "반향언어"
+  ],
+  [
+   "증상",
+   "Psychomotor Agitation",
+   "정신운동 초조"
+  ],
+  [
+   "증상",
+   "Psychomotor Retardation",
+   "정신운동 지연"
+  ],
+  [
+   "증상",
+   "Insight",
+   "병식"
+  ],
+  [
+   "증상",
+   "Judgment",
+   "판단력"
+  ],
+  [
+   "증상",
+   "Orientation",
+   "지남력"
+  ],
+  [
+   "증상",
+   "Suicidal Ideation",
+   "자살사고"
+  ],
+  [
+   "증상",
+   "Confabulation",
+   "작화증"
+  ],
+  [
+   "증상",
+   "Obsession",
+   "강박사고"
+  ],
+  [
+   "증상",
+   "Compulsion",
+   "강박행동"
+  ],
+  [
+   "증상",
+   "Depersonalization",
+   "이인증"
+  ],
+  [
+   "증상",
+   "Derealization",
+   "비현실감"
+  ],
+  [
+   "임상·실천",
+   "Onset",
+   "발병"
+  ],
+  [
+   "임상·실천",
+   "Course",
+   "경과"
+  ],
+  [
+   "임상·실천",
+   "Prognosis",
+   "예후"
+  ],
+  [
+   "임상·실천",
+   "Remission",
+   "관해"
+  ],
+  [
+   "임상·실천",
+   "Comorbidity",
+   "동반이환(공존질환)"
+  ],
+  [
+   "임상·실천",
+   "Etiology",
+   "병인"
+  ],
+  [
+   "임상·실천",
+   "Medication Adherence",
+   "복약 순응"
+  ],
+  [
+   "임상·실천",
+   "Akathisia",
+   "좌불안석증"
+  ],
+  [
+   "임상·실천",
+   "Tardive Dyskinesia",
+   "지연성 운동장애"
+  ],
+  [
+   "임상·실천",
+   "Extrapyramidal Symptoms",
+   "추체외로 증상"
+  ],
+  [
+   "임상·실천",
+   "Psychoeducation",
+   "심리교육"
+  ],
+  [
+   "임상·실천",
+   "Case Management",
+   "사례관리"
+  ],
+  [
+   "임상·실천",
+   "Psychiatric Rehabilitation",
+   "정신재활"
+  ],
+  [
+   "임상·실천",
+   "Recovery",
+   "회복"
+  ],
+  [
+   "임상·실천",
+   "Stigma",
+   "낙인"
+  ],
+  [
+   "임상·실천",
+   "Involuntary Admission",
+   "비자의입원"
+  ],
+  [
+   "임상·실천",
+   "Deinstitutionalization",
+   "탈시설화"
+  ],
+  [
+   "임상·실천",
+   "Crisis Intervention",
+   "위기개입"
+  ],
+  [
+   "임상·실천",
+   "Self-harm",
+   "자해"
   ]
  ]
 }

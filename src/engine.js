@@ -56,6 +56,12 @@ function J(w,a,b){const c=String(w).replace(/[)\]'"’”\s]+$/,"").slice(-1),k=
     add({key:`f:ab:${i}`,d:DN.ABBR,lv:1,q:`'${r[0]}'의 뜻은?`,a:r[1],pool:F.abbr.map(x=>x[1]).filter(x=>x!==r[1]),e:`${r[0]} = ${r[1]}.`,xm:t=>`'${t}'의 약어: ${(abM[t]||[]).join(", ")}`});
     add({key:`f:abr:${i}`,d:DN.ABBR,lv:2,q:`${J("'"+r[1]+"'",'을','를')} 뜻하는 약어는?`,a:r[0],pool:F.abbr.map(x=>x[0]).filter(x=>x!==r[0]),e:`${r[1]} = ${r[0]}.`,xm:t=>`${t} = ${(abOf[t]||[]).join(", ")}.`});
   });
+  // 영어 용어 ↔ 한국어 (같은 그룹 안에서 오답: 진단명·성격장애·중독·증상·임상·실천)
+  const EN=F.eng||[],enOf=Object.fromEntries(EN.map(r=>[r[1],r[2]])),koOf=Object.fromEntries(EN.map(r=>[r[2],r[1]]));
+  EN.forEach((r,i)=>{const g=EN.filter(x=>x[0]===r[0]);
+    add({key:`f:en:${i}`,d:DN.ABBR,lv:1,q:`'${r[1]}'의 한국어 용어는?`,a:r[2],pool:g.map(x=>x[2]).filter(x=>x!==r[2]),e:`${r[1]} = ${r[2]}.`,xm:t=>koOf[t]?`'${t}' = ${koOf[t]}.`:""});
+    add({key:`f:enr:${i}`,d:DN.ABBR,lv:2,q:`${J("'"+r[2]+"'",'을','를')} 영어로 하면?`,a:r[1],pool:g.map(x=>x[1]).filter(x=>x!==r[1]),e:`${r[2]} = ${r[1]}.`,xm:t=>enOf[t]?`${t} = ${enOf[t]}.`:""});
+  });
   // 약물 → 계열 / 계열에 속하지 않는 약
   const classes=uniq(F.drug.map(r=>r[1]));
   F.drug.forEach((r,i)=>add({key:`f:dg:${i}`,d:DN.TX,lv:2,q:`'${r[0]}'의 약물 계열은?`,a:r[1],pool:classes.filter(c=>c!==r[1]),e:`${J(r[0],'은','는')} ${r[1]}이에요.`,xm:t=>`${t}: ${few(dgM[t]||[])}.`}));
