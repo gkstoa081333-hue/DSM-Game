@@ -15,7 +15,8 @@
   "COM": "자살·지역사회·법",
   "THY": "이론·정신병리·역사",
   "ETC": "신체·해리·섭식·수면·아동",
-  "ABBR": "영어 약어·용어"
+  "ABBR": "영어 약어·용어",
+  "ENG": "영단어 사전"
  },
  "cat": [
   [
@@ -1567,6 +1568,571 @@
    "임상·실천",
    "Self-harm",
    "자해"
+  ],
+  [
+   "진단명",
+   "Dementia",
+   "치매"
+  ],
+  [
+   "진단명",
+   "Dissociative Amnesia",
+   "해리성 기억상실"
+  ],
+  [
+   "진단명",
+   "Pica",
+   "이식증"
+  ],
+  [
+   "진단명",
+   "Narcolepsy",
+   "기면증"
+  ],
+  [
+   "진단명",
+   "Tourette's Disorder",
+   "투렛장애"
+  ],
+  [
+   "진단명",
+   "Attention-Deficit/Hyperactivity Disorder",
+   "주의력결핍 과잉행동장애"
+  ],
+  [
+   "진단명",
+   "Specific Learning Disorder",
+   "특정학습장애"
+  ],
+  [
+   "진단명",
+   "Disruptive Mood Dysregulation Disorder",
+   "파괴적 기분조절부전장애"
+  ],
+  [
+   "진단명",
+   "Premenstrual Dysphoric Disorder",
+   "월경전불쾌감장애"
+  ],
+  [
+   "진단명",
+   "Prolonged Grief Disorder",
+   "지속적 비탄장애"
+  ],
+  [
+   "진단명",
+   "Postpartum Depression",
+   "산후우울증"
+  ],
+  [
+   "진단명",
+   "Paraphilic Disorder",
+   "변태성욕장애"
+  ],
+  [
+   "증상",
+   "Illusion",
+   "착각"
+  ],
+  [
+   "증상",
+   "Thought Broadcasting",
+   "사고 전파"
+  ],
+  [
+   "증상",
+   "Thought Insertion",
+   "사고 주입"
+  ],
+  [
+   "증상",
+   "Perseveration",
+   "보속증"
+  ],
+  [
+   "증상",
+   "Derailment",
+   "사고 탈선"
+  ],
+  [
+   "증상",
+   "Disorientation",
+   "지남력 장애"
+  ],
+  [
+   "증상",
+   "Dysphoria",
+   "불쾌감"
+  ],
+  [
+   "증상",
+   "Euphoria",
+   "다행감"
+  ],
+  [
+   "증상",
+   "Paranoia",
+   "편집증(피해 의심)"
+  ],
+  [
+   "증상",
+   "Psychosis",
+   "정신증"
+  ],
+  [
+   "증상",
+   "Mood",
+   "기분"
+  ],
+  [
+   "증상",
+   "Affect",
+   "정동"
+  ],
+  [
+   "증상",
+   "Homicidal Ideation",
+   "타살사고"
+  ],
+  [
+   "방어기제",
+   "Repression",
+   "억압"
+  ],
+  [
+   "방어기제",
+   "Suppression",
+   "억제"
+  ],
+  [
+   "방어기제",
+   "Denial",
+   "부정"
+  ],
+  [
+   "방어기제",
+   "Projection",
+   "투사"
+  ],
+  [
+   "방어기제",
+   "Projective Identification",
+   "투사적 동일시"
+  ],
+  [
+   "방어기제",
+   "Displacement",
+   "전치"
+  ],
+  [
+   "방어기제",
+   "Reaction Formation",
+   "반동형성"
+  ],
+  [
+   "방어기제",
+   "Rationalization",
+   "합리화"
+  ],
+  [
+   "방어기제",
+   "Intellectualization",
+   "주지화"
+  ],
+  [
+   "방어기제",
+   "Isolation of Affect",
+   "격리"
+  ],
+  [
+   "방어기제",
+   "Undoing",
+   "취소"
+  ],
+  [
+   "방어기제",
+   "Regression",
+   "퇴행"
+  ],
+  [
+   "방어기제",
+   "Splitting",
+   "분리"
+  ],
+  [
+   "방어기제",
+   "Acting Out",
+   "행동화"
+  ],
+  [
+   "방어기제",
+   "Passive Aggression",
+   "수동공격"
+  ],
+  [
+   "방어기제",
+   "Somatization",
+   "신체화"
+  ],
+  [
+   "방어기제",
+   "Dissociation",
+   "해리"
+  ],
+  [
+   "방어기제",
+   "Identification",
+   "동일시"
+  ],
+  [
+   "방어기제",
+   "Introjection",
+   "내사(함입)"
+  ],
+  [
+   "방어기제",
+   "Compensation",
+   "보상"
+  ],
+  [
+   "방어기제",
+   "Sublimation",
+   "승화"
+  ],
+  [
+   "방어기제",
+   "Altruism",
+   "이타주의"
+  ],
+  [
+   "방어기제",
+   "Humor",
+   "유머"
+  ],
+  [
+   "방어기제",
+   "Anticipation",
+   "예견"
+  ],
+  [
+   "치료·약물",
+   "Antipsychotic",
+   "항정신병약물"
+  ],
+  [
+   "치료·약물",
+   "Antidepressant",
+   "항우울제"
+  ],
+  [
+   "치료·약물",
+   "Mood Stabilizer",
+   "기분조절제"
+  ],
+  [
+   "치료·약물",
+   "Anxiolytic",
+   "항불안제"
+  ],
+  [
+   "치료·약물",
+   "Hypnotic",
+   "수면제"
+  ],
+  [
+   "치료·약물",
+   "Side Effect",
+   "부작용"
+  ],
+  [
+   "치료·약물",
+   "Agranulocytosis",
+   "무과립구증"
+  ],
+  [
+   "치료·약물",
+   "Neuroleptic Malignant Syndrome",
+   "신경이완제 악성 증후군"
+  ],
+  [
+   "치료·약물",
+   "Acute Dystonia",
+   "급성 근긴장이상"
+  ],
+  [
+   "치료·약물",
+   "Electroconvulsive Therapy",
+   "전기경련요법"
+  ],
+  [
+   "치료·약물",
+   "Cognitive Behavioral Therapy",
+   "인지행동치료"
+  ],
+  [
+   "치료·약물",
+   "Dialectical Behavior Therapy",
+   "변증법적 행동치료"
+  ],
+  [
+   "치료·약물",
+   "Motivational Interviewing",
+   "동기강화상담"
+  ],
+  [
+   "치료·약물",
+   "Social Skills Training",
+   "사회기술훈련"
+  ],
+  [
+   "치료·약물",
+   "Psychotherapy",
+   "정신치료"
+  ],
+  [
+   "치료·약물",
+   "Psychodrama",
+   "심리극"
+  ],
+  [
+   "치료·약물",
+   "Placebo",
+   "위약"
+  ],
+  [
+   "치료·약물",
+   "Systematic Desensitization",
+   "체계적 둔감법"
+  ],
+  [
+   "재활·복지",
+   "Assertive Community Treatment",
+   "적극적 지역사회 치료"
+  ],
+  [
+   "재활·복지",
+   "Individual Placement and Support",
+   "개별 배치 및 지원"
+  ],
+  [
+   "재활·복지",
+   "Supported Employment",
+   "지원고용"
+  ],
+  [
+   "재활·복지",
+   "Transitional Employment",
+   "과도적 고용"
+  ],
+  [
+   "재활·복지",
+   "Housing First",
+   "주거 우선"
+  ],
+  [
+   "재활·복지",
+   "Clubhouse",
+   "클럽하우스"
+  ],
+  [
+   "재활·복지",
+   "Day Hospital",
+   "낮병원"
+  ],
+  [
+   "재활·복지",
+   "Peer Support Specialist",
+   "동료지원가"
+  ],
+  [
+   "재활·복지",
+   "Strengths Perspective",
+   "강점관점"
+  ],
+  [
+   "재활·복지",
+   "Empowerment",
+   "임파워먼트"
+  ],
+  [
+   "재활·복지",
+   "Expressed Emotion",
+   "표현된 정서"
+  ],
+  [
+   "재활·복지",
+   "Self-Determination",
+   "자기결정"
+  ],
+  [
+   "재활·복지",
+   "Confidentiality",
+   "비밀보장"
+  ],
+  [
+   "재활·복지",
+   "Informed Consent",
+   "설명 후 동의"
+  ],
+  [
+   "재활·복지",
+   "Discharge Planning",
+   "퇴원계획"
+  ],
+  [
+   "재활·복지",
+   "Revolving Door Phenomenon",
+   "회전문 현상"
+  ],
+  [
+   "재활·복지",
+   "Therapeutic Community",
+   "치료적 공동체"
+  ],
+  [
+   "재활·복지",
+   "Gatekeeper",
+   "게이트키퍼"
+  ],
+  [
+   "재활·복지",
+   "Psychological First Aid",
+   "심리적 응급처치"
+  ],
+  [
+   "재활·복지",
+   "Psychological Autopsy",
+   "심리부검"
+  ],
+  [
+   "재활·복지",
+   "Safety Planning",
+   "안전계획"
+  ],
+  [
+   "재활·복지",
+   "Protective Factor",
+   "보호요인"
+  ],
+  [
+   "재활·복지",
+   "Risk Factor",
+   "위험요인"
+  ],
+  [
+   "재활·복지",
+   "Least Restrictive Environment",
+   "최소 제한 환경"
+  ],
+  [
+   "재활·복지",
+   "Self-Stigma",
+   "자기낙인"
+  ],
+  [
+   "재활·복지",
+   "Primary Prevention",
+   "1차 예방"
+  ],
+  [
+   "재활·복지",
+   "Tertiary Prevention",
+   "3차 예방"
+  ],
+  [
+   "재활·복지",
+   "Family Burden",
+   "가족 부담"
+  ],
+  [
+   "평가·기록",
+   "Mental Status Examination",
+   "정신상태검사"
+  ],
+  [
+   "평가·기록",
+   "Mini-Mental State Examination",
+   "간이정신상태검사"
+  ],
+  [
+   "평가·기록",
+   "Global Assessment of Functioning",
+   "전반적 기능평가"
+  ],
+  [
+   "평가·기록",
+   "Diagnosis",
+   "진단"
+  ],
+  [
+   "평가·기록",
+   "Differential Diagnosis",
+   "감별진단"
+  ],
+  [
+   "평가·기록",
+   "Chief Complaint",
+   "주호소"
+  ],
+  [
+   "평가·기록",
+   "Present Illness",
+   "현병력"
+  ],
+  [
+   "평가·기록",
+   "Past History",
+   "과거력"
+  ],
+  [
+   "평가·기록",
+   "Family History",
+   "가족력"
+  ],
+  [
+   "평가·기록",
+   "Social History",
+   "사회력(사회조사)"
+  ],
+  [
+   "평가·기록",
+   "Genogram",
+   "가계도"
+  ],
+  [
+   "평가·기록",
+   "Ecomap",
+   "생태도"
+  ],
+  [
+   "평가·기록",
+   "Baseline",
+   "기초선"
+  ],
+  [
+   "평가·기록",
+   "Goal Attainment Scaling",
+   "목표달성척도"
+  ],
+  [
+   "평가·기록",
+   "Assessment",
+   "사정"
+  ],
+  [
+   "평가·기록",
+   "Intervention",
+   "개입"
+  ],
+  [
+   "평가·기록",
+   "Termination",
+   "종결"
+  ],
+  [
+   "평가·기록",
+   "Referral",
+   "의뢰"
   ]
  ]
 }

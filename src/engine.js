@@ -15,9 +15,10 @@ const BOSS={
  [D4]:{e:"🛡️",n:"긴장의 문지기"},[D5]:{e:"🎭",n:"가면의 기사"},[D6]:{e:"⏳",n:"기억의 시계공"},
  [D7]:{e:"⚗️",n:"약물 연금술사"},[D8]:{e:"⚖️",n:"위기의 파수꾼"},[D9]:{e:"🧠",n:"무의식의 현자"},
  [D10]:{e:"🌙",n:"꿈의 파수꾼"},[D11]:{e:"📜",n:"법조문 수호자"},[D12]:{e:"🔤",n:"약어 해독가"},
- [D13]:{e:"🤝",n:"회복의 동행자"},[D14]:{e:"🧭",n:"개입의 설계자"}
+ [D13]:{e:"🤝",n:"회복의 동행자"},[D14]:{e:"🧭",n:"개입의 설계자"},
+ [D15]:{e:"🗣️",n:"언어의 통역사"}
 };
-const DOMS=[D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11,D12,D13,D14];
+const DOMS=[D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11,D12,D13,D14,D15];
 const CORE=[D2,D3,D4,D6,D7,D11];
 
 // ===================== 문제 목록(QB): 고정 문항 + 사실표 자동 문항 =====================
@@ -59,8 +60,8 @@ function J(w,a,b){const c=String(w).replace(/[)\]'"’”\s]+$/,"").slice(-1),k=
   // 영어 용어 ↔ 한국어 (같은 그룹 안에서 오답: 진단명·성격장애·중독·증상·임상·실천)
   const EN=F.eng||[],enOf=Object.fromEntries(EN.map(r=>[r[1],r[2]])),koOf=Object.fromEntries(EN.map(r=>[r[2],r[1]]));
   EN.forEach((r,i)=>{const g=EN.filter(x=>x[0]===r[0]);
-    add({key:`f:en:${i}`,d:DN.ABBR,lv:1,q:`'${r[1]}'의 한국어 용어는?`,a:r[2],pool:g.map(x=>x[2]).filter(x=>x!==r[2]),e:`${r[1]} = ${r[2]}.`,xm:t=>koOf[t]?`'${t}' = ${koOf[t]}.`:""});
-    add({key:`f:enr:${i}`,d:DN.ABBR,lv:2,q:`${J("'"+r[2]+"'",'을','를')} 영어로 하면?`,a:r[1],pool:g.map(x=>x[1]).filter(x=>x!==r[1]),e:`${r[2]} = ${r[1]}.`,xm:t=>enOf[t]?`${t} = ${enOf[t]}.`:""});
+    add({key:`f:en:${i}`,d:DN.ENG||DN.ABBR,lv:1,q:`'${r[1]}'의 한국어 용어는?`,a:r[2],pool:g.map(x=>x[2]).filter(x=>x!==r[2]),e:`${r[1]} = ${r[2]}.`,xm:t=>koOf[t]?`'${t}' = ${koOf[t]}.`:""});
+    add({key:`f:enr:${i}`,d:DN.ENG||DN.ABBR,lv:2,q:`${J("'"+r[2]+"'",'을','를')} 영어로 하면?`,a:r[1],pool:g.map(x=>x[1]).filter(x=>x!==r[1]),e:`${r[2]} = ${r[1]}.`,xm:t=>enOf[t]?`${t} = ${enOf[t]}.`:""});
   });
   // 약물 → 계열 / 계열에 속하지 않는 약
   const classes=uniq(F.drug.map(r=>r[1]));
